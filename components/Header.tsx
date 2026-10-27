@@ -4,6 +4,7 @@ const links = [
   { href: "/services", label: "Services" },
   { href: "/school-uniforms", label: "School Uniforms" },
   { href: "/clothing-line", label: "Clothing Line" },
+  { href: "/shop", label: "Shop" },
   { href: "/our-work", label: "Our Work" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
