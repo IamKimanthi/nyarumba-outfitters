@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CartLink from "./CartLink";
 
 const links = [
   { href: "/services", label: "Services" },
@@ -21,7 +22,7 @@ export default function Header() {
           NYARUMBA <span className="text-gold">OUTFITTERS</span>
         </Link>
 
-        <nav className="hidden items-center gap-7 text-sm md:flex">
+        <nav className="hidden items-center gap-6 text-sm md:flex">
           {links.map((l) => (
             <Link
               key={l.href}
@@ -31,6 +32,7 @@ export default function Header() {
               {l.label}
             </Link>
           ))}
+          <CartLink className="text-gold transition hover:text-gold-light" />
           <Link
             href="/contact"
             className="rounded-full bg-gold px-5 py-2 font-semibold text-ink transition hover:bg-gold-light"
@@ -39,28 +41,31 @@ export default function Header() {
           </Link>
         </nav>
 
-        <details className="relative md:hidden">
-          <summary className="cursor-pointer list-none rounded border border-gold/50 px-3 py-2 text-sm text-gold [&::-webkit-details-marker]:hidden">
-            Menu
-          </summary>
-          <div className="absolute right-0 mt-3 w-56 rounded-lg border border-gold/30 bg-panel p-4 shadow-xl">
-            {links.map((l) => (
+        <div className="flex items-center gap-3 md:hidden">
+          <CartLink className="text-sm text-gold" />
+          <details className="relative">
+            <summary className="cursor-pointer list-none rounded border border-gold/50 px-3 py-2 text-sm text-gold [&::-webkit-details-marker]:hidden">
+              Menu
+            </summary>
+            <div className="absolute right-0 mt-3 w-56 rounded-lg border border-gold/30 bg-panel p-4 shadow-xl">
+              {links.map((l) => (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className="block py-2 text-ivory hover:text-gold"
+                >
+                  {l.label}
+                </Link>
+              ))}
               <Link
-                key={l.href}
-                href={l.href}
-                className="block py-2 text-ivory hover:text-gold"
+                href="/contact"
+                className="mt-3 block rounded-full bg-gold px-4 py-2 text-center font-semibold text-ink"
               >
-                {l.label}
+                Get a Quote
               </Link>
-            ))}
-            <Link
-              href="/contact"
-              className="mt-3 block rounded-full bg-gold px-4 py-2 text-center font-semibold text-ink"
-            >
-              Get a Quote
-            </Link>
-          </div>
-        </details>
+            </div>
+          </details>
+        </div>
       </div>
     </header>
   );

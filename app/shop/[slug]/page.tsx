@@ -54,11 +54,7 @@ export default async function ProductPage({ params }: Props) {
           <p className="mt-3 text-2xl text-gold">{formatKES(p.price)}</p>
           <p className="mt-5 text-muted">{p.description}</p>
           <div className="mt-8">
-            <ProductActions
-              name={p.name}
-              price={formatKES(p.price)}
-              sizes={p.sizes}
-            />
+            <ProductActions product={p} />
           </div>
           <p className="mt-6 text-sm text-muted">
             We deliver countrywide. Delivery fees are confirmed when you place
