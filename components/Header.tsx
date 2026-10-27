@@ -1,0 +1,66 @@
+import Link from "next/link";
+
+const links = [
+  { href: "/services", label: "Services" },
+  { href: "/school-uniforms", label: "School Uniforms" },
+  { href: "/clothing-line", label: "Clothing Line" },
+  { href: "/our-work", label: "Our Work" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+export default function Header() {
+  return (
+    <header className="sticky top-0 z-50 border-b border-gold/30 bg-ink/90 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+        <Link
+          href="/"
+          className="font-display text-lg tracking-widest text-ivory sm:text-xl"
+        >
+          NYARUMBA <span className="text-gold">OUTFITTERS</span>
+        </Link>
+
+        <nav className="hidden items-center gap-7 text-sm md:flex">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="text-muted transition hover:text-gold"
+            >
+              {l.label}
+            </Link>
+          ))}
+          <Link
+            href="/contact"
+            className="rounded-full bg-gold px-5 py-2 font-semibold text-ink transition hover:bg-gold-light"
+          >
+            Get a Quote
+          </Link>
+        </nav>
+
+        <details className="relative md:hidden">
+          <summary className="cursor-pointer list-none rounded border border-gold/50 px-3 py-2 text-sm text-gold [&::-webkit-details-marker]:hidden">
+            Menu
+          </summary>
+          <div className="absolute right-0 mt-3 w-56 rounded-lg border border-gold/30 bg-panel p-4 shadow-xl">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="block py-2 text-ivory hover:text-gold"
+              >
+                {l.label}
+              </Link>
+            ))}
+            <Link
+              href="/contact"
+              className="mt-3 block rounded-full bg-gold px-4 py-2 text-center font-semibold text-ink"
+            >
+              Get a Quote
+            </Link>
+          </div>
+        </details>
+      </div>
+    </header>
+  );
+}
