@@ -3,6 +3,8 @@ import { Marcellus, Figtree } from "next/font/google";
 import "./globals.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import WhatsAppButton from "../components/WhatsAppButton";
+import { siteUrl } from "../data/site";
 
 const marcellus = Marcellus({
   weight: "400",
@@ -11,21 +13,83 @@ const marcellus = Marcellus({
 });
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 
+const description =
+  "Made-to-measure tailoring, school uniforms and our own clothing line at Transami, Mombasa Road, Nairobi.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Nyarumba Outfitters | Tailoring, School Uniforms and Clothing Line",
-  description:
-    "Made-to-measure tailoring, school uniforms and our own clothing line at Transami, Mombasa Road, Nairobi.",
+  description,
+  openGraph: {
+    siteName: "Nyarumba Outfitters",
+    title: "Nyarumba Outfitters",
+    description,
+    locale: "en_KE",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nyarumba Outfitters",
+    description,
+  },
+};
+
+const businessListing = {
+  "@context": "https://schema.org",
+  "@type": "ClothingStore",
+  name: "Nyarumba Outfitters",
+  description,
+  url: siteUrl,
+  logo: `${siteUrl}/logo.png`,
+  image: `${siteUrl}/logo.png`,
+  telephone: "+254725640405",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Transami, along Mombasa Road",
+    addressLocality: "Nairobi",
+    addressCountry: "KE",
+  },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday",
+    ],
+    opens: "07:00",
+    closes: "19:00",
+  },
+  sameAs: [
+    "https://www.instagram.com/nyarumba_outfitters",
+    "https://www.tiktok.com/@nyarumba_outfitters",
+    "https://www.facebook.com/nyarumba_outfitters",
+  ],
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${marcellus.variable} ${figtree.variable}`}>
-      <body className="font-sans antialiased">
+    <html
+      lang="en"
+      className={`${marcellus.variable} ${figtree.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="font-sans antialiased" suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(businessListing).replace(/</g, "\\u003c"),
+          }}
+        />
         <Header />
         {children}
         <Footer />
+        <WhatsAppButton />
       </body>
     </html>
   );

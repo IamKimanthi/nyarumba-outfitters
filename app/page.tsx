@@ -15,7 +15,7 @@ const offers = [
   {
     title: "Clothing Line",
     text: "Our own everyday and branded wear in small batches, plus matching outfits for churches, companies and teams.",
-    href: "/clothing-line",
+    href: "/shop",
   },
 ];
 
@@ -23,7 +23,7 @@ const steps = [
   [
     "1",
     "Tell us what you need",
-    "Send an enquiry or WhatsApp us the items, quantities and date.",
+    "Send an enquiry with the items, quantities and date.",
   ],
   [
     "2",
@@ -64,12 +64,12 @@ export default function Home() {
             >
               Get a Quote
             </Link>
-            <a
-              href="https://wa.me/254725640405?text=Hello%20Nyarumba%20Outfitters%2C%20I%27d%20like%20to%20make%20an%20enquiry."
+            <Link
+              href="/shop"
               className="rounded-full border border-gold px-7 py-3 font-semibold text-gold transition hover:bg-gold hover:text-ink"
             >
-              Chat on WhatsApp
-            </a>
+              Shop the collection
+            </Link>
           </div>
         </div>
         <Image

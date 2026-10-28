@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function Footer() {
   return (
     <footer className="border-t border-gold/30 bg-panel">
-      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-4">
         <div>
           <p className="font-display text-xl tracking-widest">
             NYARUMBA <span className="text-gold">OUTFITTERS</span>
@@ -42,6 +42,31 @@ export default function Footer() {
               Facebook
             </a>
           </p>
+        </div>
+        <div className="text-sm text-muted">
+          <p className="mb-2 font-semibold text-ivory">Help</p>
+          <ul className="space-y-1">
+            <li>
+              <Link href="/shop" className="hover:text-gold">
+                Shop
+              </Link>
+            </li>
+            <li>
+              <Link href="/returns" className="hover:text-gold">
+                Returns and refunds
+              </Link>
+            </li>
+            <li>
+              <Link href="/privacy" className="hover:text-gold">
+                Privacy policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms" className="hover:text-gold">
+                Terms of service
+              </Link>
+            </li>
+          </ul>
         </div>
       </div>
       <div className="border-t border-gold/20 py-4 text-center text-xs text-muted">
