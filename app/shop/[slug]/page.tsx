@@ -30,7 +30,7 @@ export default async function ProductPage({ params }: Props) {
         ← Back to the shop
       </Link>
       <div className="mt-6 grid gap-10 md:grid-cols-2">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-gold/25 bg-panel">
+        <div className="relative aspect-4/5 overflow-hidden rounded-xl border border-gold/25 bg-panel">
           {p.image ? (
             <Image
               src={p.image}

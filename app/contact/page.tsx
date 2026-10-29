@@ -13,7 +13,7 @@ export default function ContactPage() {
       <div className="md:col-span-2">
         <p className="text-sm tracking-[0.3em] text-gold">CONTACT</p>
         <h1 className="mt-3 font-display text-4xl sm:text-5xl">Get a quote</h1>
-        <div className="mt-3 h-[3px] w-16 bg-gradient-to-r from-gold from-70% to-brand-red to-70%" />
+        <div className="mt-3 h-0.75 w-16 bg-linear-to-r from-gold from-70% to-brand-red to-70%" />
         <p className="mt-5 text-muted">
           Tell us what you need and we will send you a clear written quote on
           WhatsApp.

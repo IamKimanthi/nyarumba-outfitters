@@ -85,7 +85,7 @@ export default function Home() {
       <section className="border-y border-gold/20 bg-panel">
         <div className="mx-auto max-w-6xl px-5 py-16">
           <h2 className="font-display text-3xl">What we make</h2>
-          <div className="mt-2 h-[3px] w-16 bg-gradient-to-r from-gold from-70% to-brand-red to-70%" />
+          <div className="mt-2 h-0.75 w-16 bg-linear-to-r from-gold from-70% to-brand-red to-70%" />
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {offers.map((o) => (
               <Link
@@ -108,7 +108,7 @@ export default function Home() {
 
       <section className="mx-auto max-w-6xl px-5 py-16">
         <h2 className="font-display text-3xl">How it works</h2>
-        <div className="mt-2 h-[3px] w-16 bg-gradient-to-r from-gold from-70% to-brand-red to-70%" />
+        <div className="mt-2 h-0.75 w-16 bg-linear-to-r from-gold from-70% to-brand-red to-70%" />
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map(([n, t, d]) => (
             <div key={n}>

@@ -11,7 +11,7 @@ const NEEDS = [
 ];
 const WHATSAPP = "254725640405";
 const field =
-  "w-full rounded-lg border border-gold/30 bg-ink px-4 py-3 text-ivory [color-scheme:dark] placeholder:text-muted focus:border-gold focus:outline-none";
+  "w-full rounded-lg border border-gold/30 bg-ink px-4 py-3 text-ivory scheme-dark placeholder:text-muted focus:border-gold focus:outline-none";
 
 export default function QuoteForm() {
   const [form, setForm] = useState({

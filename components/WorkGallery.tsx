@@ -69,7 +69,7 @@ export default function WorkGallery() {
             key={w.src}
             type="button"
             onClick={() => setOpen(idx)}
-            className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-gold/25 bg-panel text-left"
+            className="group relative aspect-4/5 overflow-hidden rounded-xl border border-gold/25 bg-panel text-left"
             aria-label={`View photo: ${w.alt}`}
           >
             <Image
@@ -85,7 +85,7 @@ export default function WorkGallery() {
 
       {open !== null && shown[open] && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4"
+          className="fixed inset-0 z-60 flex items-center justify-center bg-black/90 p-4"
           onClick={() => setOpen(null)}
           role="dialog"
           aria-modal="true"

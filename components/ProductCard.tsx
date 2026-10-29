@@ -8,7 +8,7 @@ export default function ProductCard({ product }: { product: Product }) {
       href={`/shop/${product.slug}`}
       className="group block overflow-hidden rounded-xl border border-gold/25 transition hover:border-gold"
     >
-      <div className="relative aspect-[4/5] bg-panel">
+      <div className="relative aspect-4/5 bg-panel">
         {product.image ? (
           <Image
             src={product.image}

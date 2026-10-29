@@ -2,13 +2,15 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { useCart } from "./cart";
+import { useCart, cart } from "./cart";
 import { formatKES } from "../data/products";
 import { deliveryZones } from "../data/delivery";
 
 const WHATSAPP = "254725640405";
 const field =
-  "w-full rounded-lg border border-gold/30 bg-ink px-4 py-3 text-ivory [color-scheme:dark] placeholder:text-muted focus:border-gold focus:outline-none";
+  "w-full rounded-lg border border-gold/30 bg-ink px-4 py-3 text-ivory scheme-dark placeholder:text-muted focus:border-gold focus:outline-none";
+
+type Done = { reference: string; total: number; whatsappUrl: string };
 
 export default function CheckoutForm() {
   const { items, total } = useCart();
@@ -19,8 +21,11 @@ export default function CheckoutForm() {
     zone: deliveryZones[0].name,
     address: "",
     notes: "",
+    website: "",
   });
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState<Done | null>(null);
 
   const zone =
     deliveryZones.find((z) => z.name === form.zone) ?? deliveryZones[0];
@@ -34,7 +39,7 @@ export default function CheckoutForm() {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
 
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!form.name.trim() || !form.phone.trim()) {
       setError("Please add your name and phone number.");
@@ -45,28 +50,82 @@ export default function CheckoutForm() {
       return;
     }
     setError("");
-    const lines = [
-      "Hello Nyarumba Outfitters, I would like to place an order:",
-      "",
-      ...items.map(
-        (i) =>
-          `- ${i.name}${i.size ? ` (size ${i.size})` : ""} x${i.qty}: ${formatKES(i.price * i.qty)}`,
-      ),
-      "",
-      `Subtotal: ${formatKES(total)}`,
-      `Delivery: ${zone.name} (${formatKES(zone.fee)})`,
-      `Total: ${formatKES(grandTotal)}`,
-      "",
-      `Name: ${form.name}`,
-      `Phone: ${form.phone}`,
-    ];
-    if (form.email) lines.push(`Email: ${form.email}`);
-    if (form.address) lines.push(`Delivery address: ${form.address}`);
-    if (form.notes) lines.push(`Notes: ${form.notes}`);
-    window.open(
-      `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join("\n"))}`,
-      "_blank",
-      "noopener",
+    setBusy(true);
+
+    try {
+      const res = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...form,
+          items: items.map((i) => ({ slug: i.slug, size: i.size, qty: i.qty })),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(data.error ?? "Something went wrong. Please try again.");
+        return;
+      }
+
+      const lines = [
+        `Hello Nyarumba Outfitters, I have placed order ${data.reference}:`,
+        "",
+        ...items.map(
+          (i) =>
+            `- ${i.name}${i.size ? ` (size ${i.size})` : ""} x${i.qty}: ${formatKES(i.price * i.qty)}`,
+        ),
+        "",
+        `Delivery: ${zone.name} (${formatKES(zone.fee)})`,
+        `Total: ${formatKES(data.total)}`,
+        "",
+        `Name: ${form.name}`,
+        `Phone: ${form.phone}`,
+      ];
+      if (form.address) lines.push(`Delivery address: ${form.address}`);
+      if (form.notes) lines.push(`Notes: ${form.notes}`);
+
+      setDone({
+        reference: data.reference,
+        total: data.total,
+        whatsappUrl: `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join("\n"))}`,
+      });
+      cart.clear();
+    } catch {
+      setError(
+        "We could not reach the server. Check your connection and try again.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (done) {
+    return (
+      <div className="mx-auto max-w-xl rounded-xl border border-gold/25 bg-panel p-8 text-center">
+        <p className="text-sm tracking-[0.3em] text-gold">ORDER RECEIVED</p>
+        <p className="mt-3 font-display text-4xl">{done.reference}</p>
+        <p className="mt-2 text-muted">Total: {formatKES(done.total)}</p>
+        <p className="mt-5 text-muted">
+          Thank you. Tap the button below to send your order to us on WhatsApp
+          so we can confirm it and arrange payment. Keep your order number.
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <a
+            href={done.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-gold px-8 py-3 font-semibold text-ink transition hover:bg-gold-light"
+          >
+            Send order on WhatsApp
+          </a>
+          <Link
+            href="/shop"
+            className="rounded-full border border-gold px-8 py-3 font-semibold text-gold transition hover:bg-gold hover:text-ink"
+          >
+            Back to the shop
+          </Link>
+        </div>
+      </div>
     );
   }
 
@@ -155,13 +214,24 @@ export default function CheckoutForm() {
           />
         </label>
 
+        <input
+          name="website"
+          value={form.website}
+          onChange={update}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
+
         {error && <p className="text-sm text-brand-red">{error}</p>}
 
         <button
           type="submit"
-          className="w-full rounded-full bg-gold px-8 py-3 font-semibold text-ink transition hover:bg-gold-light"
+          disabled={busy}
+          className="w-full rounded-full bg-gold px-8 py-3 font-semibold text-ink transition hover:bg-gold-light disabled:opacity-60"
         >
-          Send order on WhatsApp
+          {busy ? "Placing your order..." : "Place order"}
         </button>
         <p className="text-center text-xs text-muted">
           Online payment with M-Pesa and card is coming soon. For now we confirm
