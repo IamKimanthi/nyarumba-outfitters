@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import StatusSelect from "./StatusSelect";
@@ -11,10 +12,12 @@ export function OrderControls({
   id,
   status,
   paymentStatus,
+  backHref,
 }: {
   id: string;
   status: string;
   paymentStatus: string;
+  backHref?: string;
 }) {
   const router = useRouter();
   const [s, setS] = useState(status);
@@ -77,6 +80,11 @@ export function OrderControls({
           >
             {message.text}
           </p>
+        )}
+        {message?.ok && backHref && (
+          <Link href={backHref} className="text-sm text-gold underline">
+            Back to orders
+          </Link>
         )}
       </div>
     </div>

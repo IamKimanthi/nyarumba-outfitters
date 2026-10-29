@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import WhatsAppButton from "../components/WhatsAppButton";
+import HideOnAdmin from "../components/HideOnAdmin";
 import { siteUrl } from "../data/site";
 
 const marcellus = Marcellus({
@@ -86,10 +87,14 @@ export default function RootLayout({
             __html: JSON.stringify(businessListing).replace(/</g, "\\u003c"),
           }}
         />
-        <Header />
+        <HideOnAdmin>
+          <Header />
+        </HideOnAdmin>
         {children}
-        <Footer />
-        <WhatsAppButton />
+        <HideOnAdmin>
+          <Footer />
+          <WhatsAppButton />
+        </HideOnAdmin>
       </body>
     </html>
   );
