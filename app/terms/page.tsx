@@ -62,7 +62,7 @@ export default function TermsPage() {
       <h2>Contact</h2>
       <p>
         <a href="https://wa.me/254725640405">WhatsApp: 0725 640 405</a>.
-        Transami, along Mombasa Road, Nairobi.
+        Crescent Business Stalls, Uhuru Market, Shop B12, Nairobi.
       </p>
     </PolicyLayout>
   );

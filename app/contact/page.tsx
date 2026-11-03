@@ -31,7 +31,9 @@ export default function ContactPage() {
           </div>
           <div>
             <p className="font-semibold text-ivory">Visit us</p>
-            <p className="text-muted">Transami, along Mombasa Road, Nairobi</p>
+            <p className="text-muted">
+              Crescent Business Stalls, Uhuru Market, Shop B12, Nairobi
+            </p>
           </div>
           <div>
             <p className="font-semibold text-ivory">Opening hours</p>

@@ -5,7 +5,7 @@ import CtaBand from "../../components/CtaBand";
 export const metadata: Metadata = {
   title: "School Uniforms | Nyarumba Outfitters",
   description:
-    "School uniforms made to your school’s approved design, with sample approval before the full order is cut. Based at Transami, Mombasa Road, Nairobi.",
+    "School uniforms made to your school’s approved design, with sample approval before the full order is cut. Based at Crescent Business Stalls, Uhuru Market, Shop B12, Nairobi.",
 };
 
 const items = [
@@ -54,7 +54,7 @@ const reasons = [
   },
   {
     title: "Easy to visit",
-    text: "Our workshop is at Transami, along Mombasa Road, so school representatives can come and see samples.",
+    text: "Our workshop is at Crescent Business Stalls, Uhuru Market, Shop B12, so school representatives can come and see samples.",
   },
 ];
 
@@ -95,7 +95,7 @@ export default function SchoolUniformsPage() {
       <PageHero
         eyebrow="SCHOOL UNIFORMS"
         title="Uniforms made right, delivered on time"
-        intro="We make school uniforms to your approved design for schools, nurseries and kindergartens around Embakasi, Mombasa Road and nearby estates."
+        intro="We make school uniforms to your approved design for schools, nurseries and kindergartens across Nairobi."
       />
 
       <section className="mx-auto max-w-6xl px-5 py-12">

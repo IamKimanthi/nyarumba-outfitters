@@ -19,7 +19,7 @@ export default function NotFound() {
           href="/shop"
           className="rounded-full border border-gold px-7 py-3 font-semibold text-gold transition hover:bg-gold hover:text-ink"
         >
-          Visit the shop
+          Visit the workshop
         </Link>
       </div>
     </main>

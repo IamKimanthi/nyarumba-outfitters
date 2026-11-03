@@ -5,7 +5,7 @@ import CtaBand from "../../components/CtaBand";
 export const metadata: Metadata = {
   title: "Services | Nyarumba Outfitters",
   description:
-    "Made-to-measure tailoring, alterations, household items, group uniforms and machine hire at Transami, Mombasa Road, Nairobi.",
+    "Made-to-measure tailoring, alterations, household items, group uniforms and machine hire at Crescent Business Stalls, Uhuru Market, Shop B12, Nairobi.",
 };
 
 const services = [
@@ -51,7 +51,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="SERVICES"
         title="Everything you need made, fitted and repaired"
-        intro="Our team of tailors makes almost anything people wear or use at home, all under one roof at Transami."
+        intro="Our team of tailors makes almost anything people wear or use at home, all under one roof at Uhuru Market."
       />
 
       <section className="mx-auto max-w-6xl px-5 py-12">

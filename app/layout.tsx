@@ -15,7 +15,7 @@ const marcellus = Marcellus({
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 
 const description =
-  "Made-to-measure tailoring, school uniforms and our own clothing line at Transami, Mombasa Road, Nairobi.";
+  "Made-to-measure tailoring, school uniforms and our own clothing line at Crescent Business Stalls, Uhuru Market, Shop B12, Nairobi.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -46,7 +46,7 @@ const businessListing = {
   telephone: "+254725640405",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Transami, along Mombasa Road",
+    streetAddress: "Crescent Business Stalls, Uhuru Market, Shop B12",
     addressLocality: "Nairobi",
     addressCountry: "KE",
   },

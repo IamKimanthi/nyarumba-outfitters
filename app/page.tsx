@@ -55,7 +55,7 @@ export default function Home() {
           </h1>
           <p className="mt-5 max-w-md text-lg text-muted">
             Made-to-measure clothing, school uniforms and our own clothing line,
-            crafted at Transami, Nairobi.
+            found at Uhuru Market, Nairobi.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link

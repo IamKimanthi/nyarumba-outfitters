@@ -5,7 +5,7 @@ import CtaBand from "../../components/CtaBand";
 export const metadata: Metadata = {
   title: "About | Nyarumba Outfitters",
   description:
-    "A tailoring team at Transami, Mombasa Road, Nairobi, making school uniforms, made-to-order clothing and our own clothing line.",
+    "A tailoring team at Crescent Business Stalls, Uhuru Market, Shop B12, Nairobi, making school uniforms, made-to-order clothing and our own clothing line.",
 };
 
 const values = [
@@ -26,15 +26,15 @@ export default function AboutPage() {
       <PageHero
         eyebrow="ABOUT US"
         title="A tailoring team that makes what you need"
-        intro="Nyarumba Outfitters is a tailoring business at Transami, along Mombasa Road in Nairobi. Our tailors make school uniforms, made-to-order clothing and our own clothing line."
+        intro="Nyarumba Outfitters is a tailoring business at Crescent Business Stalls, Uhuru Market, Shop B12, Nairobi. Our tailors make school uniforms, made-to-order clothing and our own clothing line."
       />
 
       <section className="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-2">
         <div>
           <h2 className="font-display text-3xl">Our vision</h2>
           <p className="mt-3 text-muted">
-            To become a trusted tailoring name along the Mombasa Road corridor,
-            known for neat finishing, fair prices and delivery on time.
+            To become a trusted tailoring name in Uhuru Market and across
+            Nairobi, known for neat finishing, fair prices and delivery on time.
           </p>
         </div>
         <div>
@@ -64,7 +64,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-6xl px-5 py-16">
         <h2 className="font-display text-3xl">Visit the workshop</h2>
         <p className="mt-3 text-muted">
-          Transami, along Mombasa Road, Nairobi.
+          Crescent Business Stalls, Uhuru Market, Shop B12, Nairobi.
         </p>
         <p className="text-muted">Open daily, 7:00 a.m. to 7:00 p.m.</p>
         <p className="mt-3 text-muted">

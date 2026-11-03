@@ -12,7 +12,7 @@ export default function Footer() {
         </div>
         <div className="text-sm text-muted">
           <p className="mb-2 font-semibold text-ivory">Visit us</p>
-          <p>Transami, along Mombasa Road, Nairobi</p>
+          <p>Crescent Business Stalls, Uhuru Market, Shop B12, Nairobi</p>
           <p>Open daily, 7:00 a.m. to 7:00 p.m.</p>
         </div>
         <div className="text-sm text-muted">
