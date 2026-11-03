@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Marcellus, Figtree } from "next/font/google";
 import "./globals.css";
 import Header from "../components/Header";
@@ -87,14 +88,18 @@ export default function RootLayout({
             __html: JSON.stringify(businessListing).replace(/</g, "\\u003c"),
           }}
         />
-        <HideOnAdmin>
-          <Header />
-        </HideOnAdmin>
+        <Suspense fallback={null}>
+          <HideOnAdmin>
+            <Header />
+          </HideOnAdmin>
+        </Suspense>
         {children}
-        <HideOnAdmin>
-          <Footer />
-          <WhatsAppButton />
-        </HideOnAdmin>
+        <Suspense fallback={null}>
+          <HideOnAdmin>
+            <Footer />
+            <WhatsAppButton />
+          </HideOnAdmin>
+        </Suspense>
       </body>
     </html>
   );
