@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { work, workCategories } from "../data/work";
 
@@ -9,37 +8,25 @@ export default function WorkGallery() {
   const [filter, setFilter] = useState("All");
   const [open, setOpen] = useState<number | null>(null);
 
-  const shown =
-    filter === "All" ? work : work.filter((w) => w.category === filter);
+  const shown = filter === "All" ? work : work.filter((w) => w.category === filter);
+  const current = open !== null ? shown[open] : undefined;
+  const filters = ["All", ...workCategories];
+
+  function step(by: number) {
+    setOpen((i) => (i === null ? i : (i + by + shown.length) % shown.length));
+  }
 
   useEffect(() => {
     if (open === null) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(null);
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
-  if (work.length === 0) {
-    return (
-      <div className="rounded-xl border border-gold/25 p-10 text-center">
-        <p className="font-display text-2xl text-gold">Photos coming soon</p>
-        <p className="mx-auto mt-3 max-w-md text-muted">
-          We are putting our finished work together. In the meantime, send us a
-          quote request and we will show you examples of what we can make.
-        </p>
-        <Link
-          href="/contact"
-          className="mt-6 inline-block rounded-full bg-gold px-7 py-3 font-semibold text-ink transition hover:bg-gold-light"
-        >
-          Get a Quote
-        </Link>
-      </div>
-    );
-  }
-
-  const filters = ["All", ...workCategories];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, shown.length]);
 
   return (
     <div>
@@ -63,27 +50,28 @@ export default function WorkGallery() {
         ))}
       </div>
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 columns-2 gap-3 lg:columns-3">
         {shown.map((w, idx) => (
           <button
             key={w.src}
             type="button"
             onClick={() => setOpen(idx)}
-            className="group relative aspect-4/5 overflow-hidden rounded-xl border border-gold/25 bg-panel text-left"
             aria-label={`View photo: ${w.alt}`}
+            className="group mb-3 block w-full break-inside-avoid overflow-hidden rounded-xl border border-gold/25 bg-panel"
           >
             <Image
               src={w.src}
               alt={w.alt}
-              fill
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              className="object-cover transition duration-300 group-hover:scale-105"
+              width={w.width}
+              height={w.height}
+              sizes="(min-width: 1024px) 33vw, 50vw"
+              className="h-auto w-full transition duration-300 group-hover:scale-105"
             />
           </button>
         ))}
       </div>
 
-      {open !== null && shown[open] && (
+      {current && (
         <div
           className="fixed inset-0 z-60 flex items-center justify-center bg-black/90 p-4"
           onClick={() => setOpen(null)}
@@ -97,15 +85,36 @@ export default function WorkGallery() {
           >
             Close
           </button>
-          <div className="relative h-[80vh] w-full max-w-3xl">
-            <Image
-              src={shown[open].src}
-              alt={shown[open].alt}
-              fill
-              sizes="90vw"
-              className="object-contain"
-            />
-          </div>
+          <button
+            type="button"
+            aria-label="Previous photo"
+            onClick={(e) => {
+              e.stopPropagation();
+              step(-1);
+            }}
+            className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full border border-gold/50 bg-black/60 px-4 py-3 text-gold"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            aria-label="Next photo"
+            onClick={(e) => {
+              e.stopPropagation();
+              step(1);
+            }}
+            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-gold/50 bg-black/60 px-4 py-3 text-gold"
+          >
+            ›
+          </button>
+          <Image
+            src={current.src}
+            alt={current.alt}
+            width={current.width}
+            height={current.height}
+            sizes="90vw"
+            className="h-auto max-h-[85vh] w-auto max-w-full rounded-lg object-contain"
+          />
         </div>
       )}
     </div>
