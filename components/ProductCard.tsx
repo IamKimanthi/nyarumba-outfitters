@@ -1,6 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Product, formatKES } from "../data/products";
+import { Product, formatKES, hasVariablePrice, lowestPrice } from "../data/products";
+
+function priceLabel(product: Product) {
+  const low = lowestPrice(product);
+  if (low === undefined) return "Request a quote";
+  return hasVariablePrice(product) ? `From ${formatKES(low)}` : formatKES(low);
+}
 
 export default function ProductCard({ product }: { product: Product }) {
   return (
@@ -24,13 +30,9 @@ export default function ProductCard({ product }: { product: Product }) {
         )}
       </div>
       <div className="p-4">
-        <p className="text-xs tracking-widest text-muted">
-          {product.category.toUpperCase()}
-        </p>
-        <h3 className="mt-1 font-display text-lg group-hover:text-gold">
-          {product.name}
-        </h3>
-        <p className="mt-1 text-gold">{formatKES(product.price)}</p>
+        <p className="text-xs tracking-widest text-muted">{product.category.toUpperCase()}</p>
+        <h3 className="mt-1 font-display text-lg group-hover:text-gold">{product.name}</h3>
+        <p className="mt-1 text-gold">{priceLabel(product)}</p>
       </div>
     </Link>
   );

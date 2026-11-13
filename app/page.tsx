@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import WorkPreview from "../components/WorkPreview";
 
 const offers = [
   {
@@ -20,26 +21,10 @@ const offers = [
 ];
 
 const steps = [
-  [
-    "1",
-    "Tell us what you need",
-    "Send an enquiry with the items, quantities and date.",
-  ],
-  [
-    "2",
-    "Get a clear quote",
-    "We price every item and send you the full cost in writing.",
-  ],
-  [
-    "3",
-    "Measure and approve",
-    "We take measurements and make a sample for you to approve.",
-  ],
-  [
-    "4",
-    "Delivered on time",
-    "We finish, check quality and deliver to your door or school.",
-  ],
+  ["1", "Tell us what you need", "Send an enquiry with the items, quantities and date."],
+  ["2", "Get a clear quote", "We price every item and send you the full cost in writing."],
+  ["3", "Measure and approve", "We take measurements and make a sample for you to approve."],
+  ["4", "Delivered on time", "We finish, check quality and deliver to your door or school."],
 ];
 
 export default function Home() {
@@ -82,6 +67,8 @@ export default function Home() {
         />
       </section>
 
+      <WorkPreview />
+
       <section className="border-y border-gold/20 bg-panel">
         <div className="mx-auto max-w-6xl px-5 py-16">
           <h2 className="font-display text-3xl">What we make</h2>
@@ -94,9 +81,7 @@ export default function Home() {
                 className="rounded-xl border border-gold/25 p-6 transition hover:border-gold"
               >
                 <h3 className="font-display text-xl text-gold">{o.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  {o.text}
-                </p>
+                <p className="mt-3 text-sm leading-relaxed text-muted">{o.text}</p>
                 <span className="mt-4 inline-block text-sm text-ivory">
                   Learn more →
                 </span>

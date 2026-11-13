@@ -15,7 +15,7 @@ export default function AdminSidebar({
       <Link
         key={v.key}
         href={href}
-        className={`flex shrink-0 items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm transition ${
+        className={`flex shrink-0 items-center justify-between gap-3 rounded-full px-4 py-2 text-sm transition ${
           active
             ? "bg-gold font-semibold text-ink"
             : "text-muted hover:bg-panel hover:text-gold"

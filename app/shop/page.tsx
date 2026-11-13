@@ -6,7 +6,8 @@ import { products } from "../../data/products";
 
 export const metadata: Metadata = {
   title: "Shop | Nyarumba Outfitters",
-  description: "Browse the Nyarumba Outfitters collection and order online.",
+  description:
+    "Buy African print shirts, bags, school tracksuits and shorts from Nyarumba Outfitters.",
 };
 
 export default function ShopPage() {
@@ -15,7 +16,7 @@ export default function ShopPage() {
       <PageHero
         eyebrow="SHOP"
         title="The collection"
-        intro="Choose your piece and your size, and we will make it for you. We deliver countrywide."
+        intro="Ready-made shirts, bags, tracksuits and shorts you can order today. Made-to-measure outfits and school uniforms are priced after we take your measurements."
       />
       <section className="mx-auto max-w-6xl px-5 py-12">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Product, formatKES } from "../data/products";
+import { Product, formatKES, priceFor } from "../data/products";
 import { cart } from "./cart";
 
 const WHATSAPP = "254725640405";
@@ -10,29 +10,39 @@ const WHATSAPP = "254725640405";
 export default function ProductActions({ product }: { product: Product }) {
   const [size, setSize] = useState(product.sizes[0] ?? "");
   const [added, setAdded] = useState(false);
+  const price = priceFor(product, size);
 
-  const lines = [
-    "Hello Nyarumba Outfitters, I would like to order:",
-    product.name,
-  ];
+  if (price === undefined) {
+    return (
+      <div>
+        <p className="text-lg text-gold">Priced by measurements</p>
+        <Link
+          href="/contact"
+          className="mt-4 inline-block rounded-full bg-gold px-8 py-3 font-semibold text-ink transition hover:bg-gold-light"
+        >
+          Request a quote
+        </Link>
+      </div>
+    );
+  }
+
+  const lines = ["Hello Nyarumba Outfitters, I would like to order:", product.name];
   if (size) lines.push(`Size: ${size}`);
-  lines.push(`Price: ${formatKES(product.price)}`);
+  lines.push(`Price: ${formatKES(price)}`);
   const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join("\n"))}`;
 
   function add() {
-    cart.add({
-      slug: product.slug,
-      name: product.name,
-      price: product.price,
-      size,
-    });
+    if (price === undefined) return;
+    cart.add({ slug: product.slug, name: product.name, price, size });
     setAdded(true);
   }
 
   return (
     <div>
+      <p className="text-2xl text-gold">{formatKES(price)}</p>
+
       {product.sizes.length > 0 && (
-        <>
+        <div className="mt-5">
           <p className="mb-2 text-sm text-muted">Size</p>
           <div className="flex flex-wrap gap-2">
             {product.sizes.map((s) => (
@@ -53,7 +63,7 @@ export default function ProductActions({ product }: { product: Product }) {
               </button>
             ))}
           </div>
-        </>
+        </div>
       )}
 
       <div className="mt-6 flex flex-wrap items-center gap-3">

@@ -1,3 +1,7 @@
-// Change this once Brian's real domain is live, or set NEXT_PUBLIC_SITE_URL in Netlify.
-export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://nyarumbaoutfitters.com";
+// Central website URL configuration.
+// Update NEXT_PUBLIC_SITE_URL in Netlify when the final domain is ready.
+
+const configuredSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://nyarumba-outfitters.netlify.app";
+
+export const siteUrl = configuredSiteUrl.replace(/\/+$/, "");
