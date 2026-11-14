@@ -11,6 +11,8 @@ export type Product = {
   sizePrices?: Record<string, number>;
   /** Extra line shown on the product page. */
   note?: string;
+  /** A video shown on the product page instead of a photo. */
+  video?: { src: string; poster: string };
 };
 
 export function formatKES(amount: number) {
@@ -177,6 +179,8 @@ export const products: Product[] = [
     name: "School shorts",
     description: "School shorts in sizes S to XL. The price depends on the size.",
     category: "Shorts",
+    image: "/video/shorts-poster.jpg",
+    video: { src: "/video/shorts.mp4", poster: "/video/shorts-poster.jpg" },
     sizes: Object.keys(shortsPrices),
     sizePrices: shortsPrices,
     note: "Add the colour you need in the order notes at checkout.",

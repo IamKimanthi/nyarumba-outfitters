@@ -43,14 +43,6 @@ export default function OurWorkPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-16 text-center">
-        <h2 className="font-display text-3xl">Take a tour of the shop</h2>
-        <p className="mx-auto mb-8 mt-3 max-w-md text-muted">
-          A short walk through our shelves at Crescent Business Stalls, Uhuru Market, Shop B12.
-        </p>
-        <ShowroomVideo />
-      </section>
-
       <CtaBand
         title="Want something like this made for you?"
         text="Tell us what you have in mind and we will send you a clear quote."

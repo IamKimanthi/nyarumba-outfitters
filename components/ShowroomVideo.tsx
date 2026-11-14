@@ -1,14 +1,10 @@
 type Props = {
-  src?: string;
-  poster?: string;
-  label?: string;
+  src: string;
+  poster: string;
+  label: string;
 };
 
-export default function ShowroomVideo({
-  src = "/video/showroom.mp4",
-  poster = "/video/showroom-poster.jpg",
-  label = "A walk through the Nyarumba Outfitters shop at Uhuru Market",
-}: Props) {
+export default function ShowroomVideo({ src, poster, label }: Props) {
   return (
     <div className="mx-auto max-w-xs overflow-hidden rounded-xl border border-gold/25 bg-panel">
       <video

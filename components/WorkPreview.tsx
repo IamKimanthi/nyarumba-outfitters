@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { work } from "../data/work";
-import ShowroomVideo from "./ShowroomVideo";
 
 // The first photos in data/work.ts are shown here. Change 8 to show more or fewer.
 const featured = work.slice(0, 8);
@@ -19,33 +18,24 @@ export default function WorkPreview() {
         </Link>
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-3">
-        <div className="columns-2 gap-3 lg:col-span-2">
-          {featured.map((w) => (
-            <Link
-              key={w.src}
-              href="/our-work"
-              aria-label={`See more of our work: ${w.alt}`}
-              className="group mb-3 block break-inside-avoid overflow-hidden rounded-xl border border-gold/25 bg-panel"
-            >
-              <Image
-                src={w.src}
-                alt={w.alt}
-                width={w.width}
-                height={w.height}
-                sizes="(min-width: 1024px) 22vw, 50vw"
-                className="h-auto w-full transition duration-300 group-hover:scale-105"
-              />
-            </Link>
-          ))}
-        </div>
-
-        <div>
-          <ShowroomVideo />
-          <p className="mt-3 text-center text-sm text-muted">
-            A short tour of our shop at Uhuru Market
-          </p>
-        </div>
+      <div className="mt-8 columns-2 gap-3 lg:columns-4">
+        {featured.map((w) => (
+          <Link
+            key={w.src}
+            href="/our-work"
+            aria-label={`See more of our work: ${w.alt}`}
+            className="group mb-3 block break-inside-avoid overflow-hidden rounded-xl border border-gold/25 bg-panel"
+          >
+            <Image
+              src={w.src}
+              alt={w.alt}
+              width={w.width}
+              height={w.height}
+              sizes="(min-width: 1024px) 25vw, 50vw"
+              className="h-auto w-full transition duration-300 group-hover:scale-105"
+            />
+          </Link>
+        ))}
       </div>
     </section>
   );
